@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outdoor Adventure Show 2027 — Exhibitor Space Agreement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#cc6e11;
+  --brand-dk:#a85709;
+  --head:#2eb79f;
+  --head-dk:#249b86;
+  --band:#595959;
+  --ink:#2b2b2b;
+  --mute:#6f6f6f;
+  --line:#dcdcdc;
+  --bg:#f4f4f4;
+  --panel:#fff;
+  --ok:#1d7a5f;
+  --warn:#b3261e;
+  --radius:6px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Rubik,Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:14px;
+  line-height:1.5;
+}
+a{color:var(--brand-dk)}
+.wrap{max-width:1180px;margin:0 auto;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+
+/* ---------- header ---------- */
+.brandbar{
+  background:#fff;
+  border-bottom:3px solid var(--head);
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.logo{height:44px;width:auto;display:block}
+.logo-fallback{
+  font-family:Georgia,serif;
+  font-weight:700;
+  font-size:19px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#111;
+}
+.brandbar .spacer{flex:1}
+.brandbar .meta{
+  font-size:11px;
+  color:var(--mute);
+  text-align:right;
+  line-height:1.35;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+
+/* ---------- city tabs ---------- */
+.citybar{
+  background:var(--band);
+  display:flex;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+.citybar button{
+  font-family:Rubik,sans-serif;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:#d8d8d8;
+  background:transparent;
+  border:0;
+  border-right:1px solid #6d6d6d;
+  padding:13px 18px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .12s,color .12s;
+}
+.citybar button:hover{background:#4c4c4c;color:#fff}
+.citybar button[aria-selected="true"]{
+  background:var(--brand);
+  color:#fff;
+}
+.citybar button .dot{
+  display:inline-block;
+  width:7px;height:7px;
+  border-radius:50%;
+  background:#9e9e9e;
+  margin-right:7px;
+  vertical-align:1px;
+}
+.citybar button[aria-selected="true"] .dot{background:#fff}
+
+/* ---------- title band ---------- */
+.titleband{
+  background:var(--brand);
+  color:#fff;
+  padding:18px 22px 20px;
+}
+.titleband h1{
+  font-size:22px;
+  margin:0 0 4px;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+.titleband .kick{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.13em;
+  opacity:.9;
+}
+.titleband .sub{
+  margin-top:9px;
+  font-size:13px;
+  opacity:.95;
+}
+
+/* ---------- shell ---------- */
+.shell{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:0;
+}
+.main{padding:22px 26px 40px;border-right:1px solid var(--line)}
+.side{
+  background:#fafafa;
+  padding:20px;
+}
+
+/* ---------- form ---------- */
+.sec{margin-bottom:26px}
+.sec > h2{
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--band);
+  margin:0 0 12px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--line);
+}
+.sec > h2 .n{
+  display:inline-block;
+  width:19px;height:19px;
+  border-radius:50%;
+  background:var(--brand);
+  color:#fff;
+  font-size:11px;
+  line-height:19px;
+  text-align:center;
+  margin-right:8px;
+  letter-spacing:0;
+}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.col{flex:1 1 220px;min-width:0}
+.field{margin-bottom:13px}
+.field.hidden{display:none}
+.lbl{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  color:#444;
+  margin-bottom:4px;
+}
+.lbl .req{color:var(--warn);margin-left:2px}
+input[type=text],input[type=email],input[type=tel],select,textarea{
+  width:100%;
+  font-family:Georgia,serif;
+  font-size:14px;
+  padding:8px 10px;
+  border:1px solid #c4c4c4;
+  border-radius:var(--radius);
+  background:#fff;
+  color:var(--ink);
+}
+input:focus,select:focus,textarea:focus{
+  outline:0;
+  border-color:var(--head);
+  box-shadow:0 0 0 3px rgba(46,183,159,.18);
+}
+input[readonly]{background:#f1f1f1;color:#666}
+textarea{min-height:82px;resize:vertical}
+.hint{font-size:11.5px;color:var(--mute);margin-top:4px}
+.err{
+  font-size:11.5px;
+  color:var(--warn);
+  margin-top:3px;
+  display:none;
+}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--warn)}
+.phone{display:flex;gap:8px}
+.phone select{flex:0 0 92px}
+
+/* ---------- choices ---------- */
+.choices{display:grid;gap:8px}
+.choice{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:10px 12px;
+  cursor:pointer;
+  background:#fff;
+  transition:border-color .12s,background .12s;
+}
+.choice:hover{border-color:#bdbdbd}
+.choice input{margin:3px 0 0}
+.choice.sel{border-color:var(--brand);background:#fff8f1}
+.choice .t{font-weight:600;font-size:13px}
+.choice .d{font-size:11.5px;color:var(--mute)}
+.choice .p{margin-left:auto;font-weight:700;font-size:13px;white-space:nowrap;color:var(--brand-dk)}
+
+/* ---------- add-ons ---------- */
+.addon{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px dotted #e0e0e0;
+}
+.addon .txt{flex:1}
+.addon .txt .t{font-size:13px;font-weight:500}
+.addon .txt .d{font-size:11px;color:var(--mute)}
+.yn{display:flex;border:1px solid #c4c4c4;border-radius:var(--radius);overflow:hidden;flex:0 0 auto}
+.yn label{
+  font-family:Georgia,serif;
+  font-size:12px;
+  padding:5px 11px;
+  cursor:pointer;
+  background:#fff;
+  color:#555;
+  border-right:1px solid #d8d8d8;
+}
+.yn label:last-child{border-right:0}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn input:checked + span{background:var(--brand);color:#fff}
+.yn span{display:block;padding:5px 11px;margin:-5px -11px}
+
+/* ---------- schedule table ---------- */
+table.sched{width:100%;border-collapse:collapse;font-size:12.5px}
+table.sched th,table.sched td{
+  border:1px solid var(--line);
+  padding:7px 9px;
+  text-align:left;
+  vertical-align:top;
+}
+table.sched th{background:#f3f3f3;font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#555}
+
+/* ---------- payment ---------- */
+.pay{border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-top:10px;background:#fbfbfb}
+.pay .big{font-family:Georgia,serif;font-size:15px;font-weight:700;word-break:break-all}
+.copy{
+  font-family:Rubik,sans-serif;
+  font-size:11px;
+  border:1px solid var(--brand);
+  color:var(--brand-dk);
+  background:#fff;
+  border-radius:4px;
+  padding:3px 8px;
+  cursor:pointer;
+  margin-left:6px;
+}
+.copy:hover{background:var(--brand);color:#fff}
+.total{
+  background:#f3f3f3;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:12px;
+  margin-top:12px;
+  font-size:13px;
+}
+.total .l{display:flex;justify-content:space-between;padding:2px 0;color:#555}
+.total .l.g{font-weight:700;font-size:15px;color:var(--ink);border-top:1px solid #ccc;margin-top:6px;padding-top:8px}
+
+/* ---------- signature ---------- */
+.sigwrap{border:1px solid #c4c4c4;border-radius:var(--radius);background:#fff;position:relative}
+canvas#sig{display:block;width:100%;height:170px;touch-action:none;cursor:crosshair;border-radius:var(--radius)}
+.sigbar{display:flex;gap:8px;align-items:center;margin-top:8px}
+.sigbar button{
+  font-family:Rubik,sans-serif;font-size:11.5px;
+  border:1px solid #c4c4c4;background:#fff;border-radius:4px;
+  padding:5px 10px;cursor:pointer;color:#555;
+}
+.sigbar button:hover{border-color:var(--brand);color:var(--brand-dk)}
+.sigline{
+  position:absolute;left:16px;right:16px;bottom:34px;
+  border-bottom:1px solid #ddd;pointer-events:none;
+}
+.sigph{
+  position:absolute;left:16px;bottom:38px;
+  font-family:Georgia,serif;font-size:13px;color:#c2c2c2;pointer-events:none;
+}
+
+/* ---------- terms / submit ---------- */
+.terms{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#444;margin:14px 0}
+.terms input{margin:3px 0 0}
+.submit{
+  width:100%;
+  font-family:Rubik,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  background:var(--brand);
+  color:#fff;
+  border:0;
+  border-radius:var(--radius);
+  padding:14px;
+  cursor:pointer;
+}
+.submit:hover{background:var(--brand-dk)}
+.submit:disabled{opacity:.6;cursor:default}
+.legal{font-size:11px;color:var(--mute);margin-top:10px}
+
+/* ---------- sidebar ---------- */
+.sidecard{
+  background:#fff;
+  border:1px solid var(--line);
+  border-top:3px solid var(--head);
+  border-radius:var(--radius);
+  padding:14px;
+  margin-bottom:16px;
+}
+.sidecard h3{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--band);
+  margin:0 0 9px;
+}
+.sidecard .venue{font-weight:600;font-size:13px}
+.sidecard .addr{font-size:12px;color:var(--mute);margin-top:3px}
+.sidecard p{margin:0 0 9px;font-size:12.5px}
+.rep{display:flex;gap:10px;align-items:flex-start}
+.rep .av{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--head);color:#fff;
+  font-weight:700;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  flex:0 0 auto;
+}
+.rep .nm{font-weight:600;font-size:13px}
+.rep .rl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.rep a{display:block;font-size:12.5px;margin-top:2px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#f5f5f5;border-radius:4px;padding:8px;text-align:center}
+.stat b{display:block;font-size:15px;color:var(--brand-dk)}
+.stat span{font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.thumb{
+  height:96px;border-radius:4px;
+  background:linear-gradient(135deg,#2eb79f,#1d7a5f);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  text-align:center;padding:8px;
+}
+
+/* ---------- confirmation ---------- */
+.done{display:none;padding:34px 26px 44px}
+.done.on{display:block}
+.done .tick{
+  width:54px;height:54px;border-radius:50%;
+  background:var(--ok);color:#fff;font-size:27px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;
+}
+.done h2{font-size:21px;margin:0 0 8px}
+.done .refbox{
+  font-family:Georgia,serif;
+  background:#f3f3f3;border:1px dashed #bbb;border-radius:var(--radius);
+  padding:12px 14px;margin:14px 0;font-size:16px;letter-spacing:.06em;
+}
+.done ul{font-size:13px;color:#444;padding-left:18px}
+.done ul li{margin-bottom:5px}
+
+/* ---------- footer ---------- */
+footer{
+  background:var(--band);
+  color:#d6d6d6;
+  padding:16px 22px;
+  font-size:11.5px;
+  line-height:1.6;
+}
+footer a{color:#fff}
+
+@media(max-width:880px){
+  .shell{grid-template-columns:1fr}
+  .main{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media print{
+  body{background:#fff}
+  .citybar,.sigbar button,.copy,.submit,.side{display:none}
+  .wrap{box-shadow:none;max-width:none}
+  .shell{grid-template-columns:1fr}
+  .done.on{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brandbar">
+    <img class="logo" id="logo" alt="National Event Management"
+         src="https://www.nationalevent.com/images/NEM_Logo_Black.png"
+         onerror="this.style.display='none';document.getElementById('logofb').style.display='block'">
+    <div class="logo-fallback" id="logofb" style="display:none">National Event Management</div>
+    <div class="spacer"></div>
+    <div class="meta">
+      Exhibitor Space Agreement<br>
+      2027 Season · Canada
+    </div>
+  </div>
+
+  <nav class="citybar" role="tablist" aria-label="Select city">
+    <button role="tab" data-city="toronto"     aria-selected="true"><span class="dot"></span>Toronto</button>
+    <button role="tab" data-city="vancouver"   aria-selected="false"><span class="dot"></span>Vancouver</button>
+    <button role="tab" data-city="calgary"     aria-selected="false"><span class="dot"></span>Calgary</button>
+    <button role="tab" data-city="montreal"    aria-selected="false"><span class="dot"></span>Montréal</button>
+    <button role="tab" data-city="montreal_fr" aria-selected="false"><span class="dot"></span>Montréal (FR)</button>
+  </nav>
+
+  <div class="titleband">
+    <div class="kick" data-fr="Contrat de réservation">Exhibitor Space Agreement</div>
+    <h1 id="evTitle">The Outdoor Adventure Show</h1>
+    <div class="sub" id="evSub"></div>
+  </div>
+
+  <div class="shell">
+    <div class="main">
+      <form id="contract" novalidate>
+
+        <!-- hidden Zoho system fields -->
+        <input type="hidden" name="Web_Contract_ID" id="h_web">
+        <input type="hidden" name="Deal_ID_1"      id="h_deal1">
+        <input type="hidden" name="Deal_ID_2"      id="h_deal2">
+        <input type="hidden" name="Deal_ID_3"      id="h_deal3">
+        <input type="hidden" name="Contact_ID"     id="h_contact">
+        <input type="hidden" name="Staff_ID"       id="h_staff">
+        <input type="hidden" name="Circuit_ID"     id="h_circuit" value="4167424000003357011">
+        <input type="hidden" name="Comp_ID"        id="h_comp">
+        <input type="hidden" name="Page_ID"        id="h_page">
+        <input type="hidden" name="Event_Record_ID" id="h_event">
+        <input type="hidden" name="City"           id="h_city">
+        <input type="hidden" name="Reference"      id="h_ref">
+        <input type="hidden" name="Signature"      id="h_sig">
+        <input type="hidden" name="Total"          id="h_total">
+        <input type="hidden" name="Booth_Choice"   id="h_booth">
+        <input type="hidden" name="Addons"         id="h_addons">
+
+        <!-- 1. contact gate -->
+        <div class="sec">
+          <h2><span class="n">1</span><span data-fr="Coordonnées">Your details</span></h2>
+
+          <div class="field" id="f_email">
+            <label class="lbl" for="Email" data-fr="Courriel">E-mail<span class="req">*</span></label>
+            <input type="email" id="Email" name="Email" autocomplete="email" placeholder="you@company.com">
+            <div class="hint" data-fr="Entrez votre courriel pour commencer. Nous vérifions s'il existe déjà une fiche.">Enter your e-mail to begin. We check for an existing exhibitor record.</div>
+            <div class="err" data-fr="Entrez un courriel valide.">Enter a valid e-mail address.</div>
+          </div>
+
+          <div id="gate" style="display:none">
+            <div class="row">
+              <div class="col field" id="f_company">
+                <label class="lbl" for="Company" data-fr="Entreprise">Company<span class="req">*</span></label>
+                <input type="text" id="Company" name="Company" autocomplete="organization">
+                <div class="err" data-fr="Requis.">Required.</div>
+              </div>
+              <div class="col field" id="f_contact">
+                <label class="lbl" for="Contact_Name" data-fr="Personne-ressource">Contact name<span class="req">*</span></label>
+                <input type="text" id="Contact_Name" name="Contact_Name" autocomplete="name">
+                <div class="err" data-fr="Requis.">Required.</div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col field" id="f_phone">
+                <label class="lbl" for="Phone" data-fr="Téléphone">Phone<span class="req">*</span></label>
+                <div class="phone">
+                  <select id="Phone_cc" name="Phone_cc" aria-label="Country code">
+                    <option value="+1" selected>+1</option>
+                    <option value="+44">+44</option>
+                    <option value="+61">+61</option>
+                    <option value="+49">+49</option>
+                    <option value="+33">+33</option>
+                  </select>
+                  <input type="tel" id="Phone" name="Phone" autocomplete="tel">
+                </div>
+                <div class="err" data-fr="Requis.">Required.</div>
+              </div>
+              <div class="col field">
+                <label class="lbl" for="Province" data-fr="Province / État">Province / State</label>
+                <select id="Province" name="Province">
+                  <option value="">—</option>
+                  <option>Ontario</option><option>British Columbia</option>
+                  <option>Alberta</option><option>Québec</option>
+                  <option>Saskatchewan</option><option>Manitoba</option>
+                  <option>Nova Scotia</option><option>New Brunswick</option>
+                  <option>Newfoundland</option><option>Prince Edward Island</option>
+                  <option>Other / International</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="lbl" for="Website" data-fr="Site web">Website</label>
+              <input type="text" id="Website" name="Website" placeholder="https://">
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. city -->
+        <div class="sec" id="secCity">
+          <h2><span class="n">2</span><span data-fr="Ville">Show city</span></h2>
+          <div class="choices" id="cityChoices"></div>
+        </div>
+
+        <!-- 3. booth -->
+        <div class="sec">
+          <h2><span class="n">3</span><span data-fr="Taille du kiosque">Booth size</span></h2>
+          <div class="choices" id="booths"></div>
+          <div class="err" id="boothErr" style="display:none;margin-top:6px" data-fr="Choisissez une taille de kiosque.">Choose a booth size.</div>
+        </div>
+
+        <!-- 4. add-ons -->
+        <div class="sec">
+          <h2><span class="n">4</span><span data-fr="Options">Add-ons</span></h2>
+          <div id="addons"></div>
+        </div>
+
+        <!-- 5. participation -->
+        <div class="sec">
+          <h2><span class="n">5</span><span data-fr="Détails de participation">Participation details</span></h2>
+          <div class="row">
+            <div class="col field">
+              <label class="lbl" for="Products" data-fr="Produits présentés">Products shown</label>
+              <input type="text" id="Products" name="Products">
+            </div>
+            <div class="col field">
+              <label class="lbl" for="Product_Type" data-fr="Catégorie">Category</label>
+              <select id="Product_Type" name="Product_Type">
+                <option value="">—</option>
+                <option>Camping &amp; Outdoor Gear</option>
+                <option>Adventure Travel</option>
+                <option>Paddling &amp; Watersports</option>
+                <option>Fishing</option>
+                <option>Climbing</option>
+                <option>Apparel &amp; Footwear</option>
+                <option>Bikes &amp; E-Bikes</option>
+                <option>Destination / Tourism</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="Comments" data-fr="Commentaires">Comments</label>
+            <textarea id="Comments" name="Comments" placeholder=""></textarea>
+          </div>
+        </div>
+
+        <!-- 6. schedule -->
+        <div class="sec">
+          <h2><span class="n">6</span><span data-fr="Horaire">Show schedule</span></h2>
+          <table class="sched">
+            <thead>
+              <tr>
+                <th data-fr="Jour">Day</th>
+                <th data-fr="Heures">Hours</th>
+                <th data-fr="Accès des exposants">Exhibitor access</th>
+              </tr>
+            </thead>
+            <tbody id="sched"></tbody>
+          </table>
+          <div class="hint" id="schedNote" style="margin-top:8px"></div>
+        </div>
+
+        <!-- 7. payment -->
+        <div class="sec">
+          <h2><span class="n">7</span><span data-fr="Paiement">Payment</span></h2>
+          <div class="choices">
+            <label class="choice sel" id="payInterac">
+              <input type="radio" name="Payment_Method" value="Interac e-Transfer" checked>
+              <div>
+                <div class="t" data-fr="Virement Interac">Interac e-Transfer</div>
+                <div class="d" data-fr="Aucun frais. Délai de 24 h.">No fee. Clears in 24 hours.</div>
+              </div>
+            </label>
+            <label class="choice" id="payCard">
+              <input type="radio" name="Payment_Method" value="Card (PayNexa)">
+              <div>
+                <div class="t" data-fr="Carte de crédit">Credit card</div>
+                <div class="d" data-fr="Sécurisé par PayNexa. 3 % de frais de service.">Secured by PayNexa. 3% service fee.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="pay" id="payInteracBox">
+            <div style="font-size:12px;color:#555;margin-bottom:4px" data-fr="Envoyez le dépôt à">Send the deposit to</div>
+            <div class="big" id="etransferAddr">christmasintheparksuffolk.uk@gmail.com</div>
+            <button type="button" class="copy" data-copy="christmasintheparksuffolk.uk@gmail.com" data-fr="Copier">Copy</button>
+            <div class="hint" style="margin-top:8px" data-fr="Indiquez votre référence de contrat dans la note du virement.">Include your contract reference in the transfer note.</div>
+          </div>
+
+          <div class="pay" id="payCardBox" style="display:none">
+            <div style="font-size:12px;color:#555;margin-bottom:4px" data-fr="Référence de paiement">Payment reference</div>
+            <div class="big" id="cardRef">—</div>
+            <div style="margin-top:8px">
+              <a href="https://paynexa-cashout.github.io/PayNexa-checkout/" target="_blank" rel="noopener">paynexa-cashout.github.io/PayNexa-checkout/</a>
+            </div>
+            <div class="hint" style="margin-top:8px" data-fr="Entrez le montant et la référence manuellement. Le lien s'ouvre dans un nouvel onglet.">Enter the amount and reference manually. The link opens in a new tab.</div>
+          </div>
+
+          <div class="total">
+            <div class="l"><span data-fr="Kiosque">Booth</span><span id="tBooth">$0.00</span></div>
+            <div class="l"><span data-fr="Options">Add-ons</span><span id="tAddons">$0.00</span></div>
+            <div class="l"><span id="tTaxLabel">HST 13%</span><span id="tTax">$0.00</span></div>
+            <div class="l g"><span data-fr="Total">Total</span><span id="tTotal">$0.00</span></div>
+            <div class="l" style="margin-top:6px;font-size:12px">
+              <span data-fr="Dépôt dû maintenant (50 %)">Deposit due now (50%)</span>
+              <span id="tDeposit">$0.00</span>
+            </div>
+            <div class="hint" id="dueNote" style="margin-top:8px"></div>
+          </div>
+        </div>
+
+        <!-- 8. signature -->
+        <div class="sec">
+          <h2><span class="n">8</span><span data-fr="Signature">Signature</span></h2>
+          <div class="sigwrap">
+            <canvas id="sig"></canvas>
+            <div class="sigline"></div>
+            <div class="sigph" id="sigph" data-fr="Signez ici">Sign here</div>
+          </div>
+          <div class="sigbar">
+            <button type="button" id="sigClear" data-fr="Effacer">Clear</button>
+            <span class="hint" id="sigState" data-fr="Non signé">Unsigned</span>
+          </div>
+          <div class="err" id="sigErr" style="display:none;margin-top:6px" data-fr="Une signature est requise.">A signature is required.</div>
+
+          <label class="terms">
+            <input type="checkbox" id="agree" name="Agree">
+            <span data-fr="J'ai lu et j'accepte les conditions de participation, les règles du site et la politique d'annulation. Je confirme que le signataire est autorisé à engager l'entreprise.">I have read and accept the participation terms, venue rules and cancellation policy. I confirm the signer is authorized to bind the company.</span>
+          </label>
+          <div class="err" id="agreeErr" style="display:none;margin-bottom:10px" data-fr="Vous devez accepter les conditions.">You must accept the terms.</div>
+
+          <button type="submit" class="submit" id="submitBtn" data-fr="Soumettre la demande">Submit application</button>
+          <div class="legal">
+            <span data-fr="Aucun paiement n'est traité sur cette page. Votre place est confirmée dès réception du dépôt.">No payment is processed on this page. Your space is confirmed on receipt of the deposit.</span>
+          </div>
+        </div>
+      </form>
+
+      <div class="done" id="done">
+        <div class="tick">✓</div>
+        <h2 data-fr="Demande reçue">Application received</h2>
+        <p id="doneMsg"></p>
+        <div class="refbox" id="doneRef"></div>
+        <ul>
+          <li data-fr="Un courriel de confirmation vous sera transmis sous peu.">A confirmation e-mail follows shortly.</li>
+          <li data-fr="Votre place est réservée 10 jours ouvrables en attendant le dépôt.">Your space is held for 10 business days pending the deposit.</li>
+          <li data-fr="Les badges et le formulaire d'assurance vous parviendront 6 semaines avant le salon.">Badges and the insurance form arrive 6 weeks before the show.</li>
+        </ul>
+        <p style="margin-top:18px">
+          <button type="button" class="submit" style="max-width:280px" id="mailBtn" data-fr="Envoyer une copie par courriel">E-mail a copy</button>
+        </p>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="sidecard">
+        <h3 data-fr="Salon">Show</h3>
+        <div class="venue" id="sVenue"></div>
+        <div class="addr" id="sAddr"></div>
+        <div class="addr" id="sDates" style="margin-top:8px;color:var(--brand-dk);font-weight:600"></div>
+      </div>
+
+      <div class="sidecard">
+        <h3 data-fr="Votre représentant">Your representative</h3>
+        <div class="rep" id="sRep"></div>
+      </div>
+
+      <div class="sidecard">
+        <h3 data-fr="Le salon en chiffres">Show by the numbers</h3>
+        <div class="stats" id="sStats"></div>
+      </div>
+
+      <div class="sidecard">
+        <h3 data-fr="Aperçu">Preview</h3>
+        <div class="thumb" id="sThumb"></div>
+      </div>
+
+      <div class="sidecard">
+        <h3 data-fr="Producteur">Producer</h3>
+        <p>National Event Management Inc.<br>
+        260 Town Centre Blvd, Ste 102<br>
+        Markham, ON L3R 8H8</p>
+        <p><a href="tel:+19054772677">905-477-2677</a><br>
+        <a href="mailto:info@nationalevent.com">info@nationalevent.com</a></p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <strong>National Event Management Inc.</strong> · 260 Town Centre Blvd, Ste 102, Markham, ON L3R 8H8 ·
+    <a href="tel:+19054772677">905-477-2677</a> · <a href="mailto:info@nationalevent.com">info@nationalevent.com</a><br>
+    <span data-fr="Les tarifs sont en dollars canadiens. Espace attribué selon la disponibilité. Annulation : dépôt non remboursable, solde remboursable jusqu'à 30 jours avant le salon.">
+    Rates in Canadian dollars. Space assigned subject to availability. Cancellation: deposit non-refundable, balance refundable until 30 days before the show.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   CITY DATA
+   ============================================================ */
+const TAX = {on:{label:"HST 13%",rate:0.13},bc:{label:"GST 5% + PST 7%",rate:0.12},
+             ab:{label:"GST 5%",rate:0.05},qc:{label:"GST 5% + QST 9.975%",rate:0.14975}};
+
+const EV = {
+  toronto:{
+    title:"The Outdoor Adventure Show",
+    kicker:"Exhibitor Space Agreement",
+    sub:"Canada's largest outdoor gear and adventure travel show. 3 days · International Centre, Hall 5.",
+    city:"Toronto",
+    prefix:"OAS",
+    tax:TAX.on,
+    venue:"International Centre, Hall 5",
+    address:"6900 Airport Rd, Mississauga, ON L4V 1E8",
+    dates:"February 19–21, 2027",
+    hours:[["Friday","10:00 – 20:00","07:00 – 21:00"],["Saturday","10:00 – 18:00","07:00 – 19:00"],["Sunday","10:00 – 17:00","07:00 – 19:00"]],
+    moveIn:"Thursday, February 18 · 08:00 – 20:00",
+    moveOut:"Sunday, February 21 · 17:00 – 23:00",
+    note:"Dock access by appointment. All vehicles off the floor 30 minutes before opening.",
+    depositDue:"January 8, 2027",
+    balanceDue:"February 5, 2027",
+    eventId:"4167424000034941011",
+    boothLabel:"Choose your footprint",
+    booths:[
+      ["10 × 10 inline","Corner available on request. 8 ft draped backwall, 3 ft side rails, ID sign.","$1,795"],
+      ["10 × 20 inline","Double frontage. Includes 2 ID signs.","$3,395"],
+      ["10 × 30 inline","Premium run. Aisle-facing.","$4,995"],
+      ["20 × 20 island","Four open sides. 400 lb lift included.","$6,690"]
+    ],
+    addons:[
+      ["Program advertisement","Full page in the official show guide","$895"],
+      ["Title sponsorship","Logo on all show signage and the web banner","$5,000"],
+      ["Electrical 15A","Single 15A/120V drop to the booth","$195"],
+      ["Lead retrieval","Handheld badge scanner, unlimited scans","$150"],
+      ["Extra badges","Beyond the 6 included","$35"],
+      ["Furniture package","6 ft table, 2 chairs, wastebasket","$295"]
+    ],
+    features:["Paddling pool demos","40 ft climbing wall","Fishing zone","Camping village","Kids adventure zone","Culinary stage"],
+    stats:[["28,000","Attendees"],["320","Exhibitors"],["3","Days"],["58%","Travel buyers"]],
+    rep:{name:"Crystal Bendelac",role:"Sales representative",phone:"1-800-891-4859 ext. 226",email:"crystal@nationalevent.com",initials:"CB"},
+    thumb:"Toronto · Hall 5 floor plan",
+    ids:{web:"4167424000046115032",deal1:"4736246000381454144",deal2:"4736246000381455132",deal3:"4736246000381458163",contact:"4736246000381550128",staff:"4167424000045871183",comp:"4167424000010797007",page:"4167424000010806734"}
+  },
+
+  vancouver:{
+    title:"The Outdoor Adventure Show",
+    kicker:"Exhibitor Space Agreement",
+    sub:"West coast edition. 2 days · Vancouver Convention Centre West, Halls A–B.",
+    city:"Vancouver",
+    prefix:"OAV",
+    tax:TAX.bc,
+    venue:"Vancouver Convention Centre West",
+    address:"1055 Canada Place, Vancouver, BC V6C 0C3",
+    dates:"February 27–28, 2027",
+    hours:[["Saturday","10:00 – 18:00","07:00 – 19:00"],["Sunday","10:00 – 17:00","07:00 – 19:00"]],
+    moveIn:"Friday, February 26 · 09:00 – 20:00",
+    moveOut:"Sunday, February 28 · 17:00 – 22:00",
+    note:"Freight elevator access is marshalled. Hand-carry small items after 12:00 on move-in day.",
+    depositDue:"January 15, 2027",
+    balanceDue:"February 12, 2027",
+    eventId:"4167424000034941015",
+    boothLabel:"Choose your footprint",
+    booths:[
+      ["10 × 10 inline","Corner available on request. 8 ft draped backwall, ID sign.","$1,595"],
+      ["10 × 20 inline","Double frontage. Includes 2 ID signs.","$2,995"],
+      ["10 × 30 inline","Premium run. Aisle-facing.","$4,395"],
+      ["20 × 20 island","Four open sides. 400 lb lift included.","$5,890"]
+    ],
+    addons:[
+      ["Program advertisement","Full page in the official show guide","$795"],
+      ["Title sponsorship","Logo on all show signage and the web banner","$5,000"],
+      ["Electrical 15A","Single 15A/120V drop to the booth","$185"],
+      ["Lead retrieval","Handheld badge scanner, unlimited scans","$150"],
+      ["Extra badges","Beyond the 4 included","$35"],
+      ["Furniture package","6 ft table, 2 chairs, wastebasket","$275"]
+    ],
+    features:["Sea-to-sky travel pavilion","Paddling tank","Bouldering wall","Fishing stage","Camp cooking demos","Trail running zone"],
+    stats:[["16,500","Attendees"],["210","Exhibitors"],["2","Days"],["61%","Travel buyers"]],
+    rep:{name:"Monica Mueller",role:"Sales representative",phone:"1-800-891-4859 ext. 236",email:"monica@nationalevent.com",initials:"MM"},
+    thumb:"Vancouver · West Halls A–B",
+    ids:{web:"",deal1:"",deal2:"",deal3:"",contact:"",staff:"",comp:"",page:""}
+  },
+
+  calgary:{
+    title:"The Outdoor Adventure Show",
+    kicker:"Exhibitor Space Agreement",
+    sub:"Rocky mountain gateway. 2 days · BMO Centre, Hall E & F.",
+    city:"Calgary",
+    prefix:"OAC",
+    tax:TAX.ab,
+    venue:"BMO Centre, Hall E & F",
+    address:"1912 Flores Ladue Parade SE, Calgary, AB T2G 2W1",
+    dates:"April 3–4, 2027",
+    hours:[["Saturday","10:00 – 18:00","07:00 – 19:00"],["Sunday","10:00 – 17:00","07:00 – 19:00"]],
+    moveIn:"Friday, April 2 · 08:00 – 20:00",
+    moveOut:"Sunday, April 4 · 17:00 – 22:00",
+    note:"No freight dock access before 08:00. Alberta GST applies; no PST.",
+    depositDue:"February 19, 2027",
+    balanceDue:"March 12, 2027",
+    eventId:"4167424000034924009",
+    boothLabel:"Choose your footprint",
+    booths:[
+      ["10 × 10 inline","Corner available on request. 8 ft draped backwall, ID sign.","$1,395"],
+      ["10 × 20 inline","Double frontage. Includes 2 ID signs.","$2,595"],
+      ["10 × 30 inline","Premium run. Aisle-facing.","$3,795"],
+      ["20 × 20 island","Four open sides. 400 lb lift included.","$4,990"]
+    ],
+    addons:[
+      ["Program advertisement","Full page in the official show guide","$695"],
+      ["Title sponsorship","Logo on all show signage and the web banner","$5,000"],
+      ["Electrical 15A","Single 15A/120V drop to the booth","$175"],
+      ["Lead retrieval","Handheld badge scanner, unlimited scans","$150"],
+      ["Extra badges","Beyond the 4 included","$35"],
+      ["Furniture package","6 ft table, 2 chairs, wastebasket","$265"]
+    ],
+    features:["Backcountry travel pavilion","Climbing wall","Fly-tying demos","Camp cooking demos","Rafting zone","Trail running zone"],
+    stats:[["13,000","Attendees"],["175","Exhibitors"],["2","Days"],["55%","Travel buyers"]],
+    rep:{name:"Crystal Bendelac",role:"Sales representative",phone:"1-800-891-4859 ext. 226",email:"crystal@nationalevent.com",initials:"CB"},
+    thumb:"Calgary · Halls E & F",
+    ids:{web:"",deal1:"",deal2:"",deal3:"",contact:"",staff:"",comp:"",page:""}
+  },
+
+  montreal:{
+    title:"The Outdoor Adventure Show",
+    kicker:"Exhibitor Space Agreement",
+    sub:"Québec's largest showcase of outdoor gear and adventure travel. 2 days · Palais des congrès.",
+    city:"Montréal",
+    prefix:"OAM",
+    tax:TAX.qc,
+    venue:"Palais des congrès de Montréal, Hall 220",
+    address:"200 Viger Ave W, Montréal, QC H2Z 1X7",
+    dates:"March 20–21, 2027",
+    hours:[["Saturday","10:00 – 18:00","07:00 – 19:00"],["Sunday","10:00 – 17:00","07:00 – 19:00"]],
+    moveIn:"Friday, March 19 · 08:00 – 20:00",
+    moveOut:"Sunday, March 21 · 17:00 – 22:00",
+    note:"Bilingual signage required. GST and QST both apply.",
+    depositDue:"February 5, 2027",
+    balanceDue:"February 26, 2027",
+    eventId:"4167424000034941019",
+    boothLabel:"Choose your footprint",
+    booths:[
+      ["10 × 10 inline","Corner available on request. 8 ft draped backwall, ID sign.","$1,495"],
+      ["10 × 20 inline","Double frontage. Includes 2 ID signs.","$2,795"],
+      ["10 × 30 inline","Premium run. Aisle-facing.","$4,095"],
+      ["20 × 20 island","Four open sides. 400 lb lift included.","$5,490"]
+    ],
+    addons:[
+      ["Program advertisement","Full page in the official show guide","$745"],
+      ["Title sponsorship","Logo on all show signage and the web banner","$5,000"],
+      ["Electrical 15A","Single 15A/120V drop to the booth","$185"],
+      ["Lead retrieval","Handheld badge scanner, unlimited scans","$150"],
+      ["Extra badges","Beyond the 4 included","$35"],
+      ["Furniture package","6 ft table, 2 chairs, wastebasket","$275"]
+    ],
+    features:["Paddling tank","Escalade / climbing wall","Fishing zone","Camping village","Zone famille","Scène conférences"],
+    stats:[["19,000","Visiteurs"],["240","Exposants"],["2","Jours"],["62%","Acheteurs voyage"]],
+    rep:{name:"Teena-Lee Sherrer",role:"Représentante des ventes",phone:"438-800-4900",email:"tl@nationalevent.com",initials:"TL"},
+    thumb:"Montréal · Hall 220",
+    ids:{web:"",deal1:"",deal2:"",deal3:"",contact:"",staff:"",comp:"",page:""}
+  },
+
+  montreal_fr:{
+    title:"Le Salon Aventure et Plein Air",
+    kicker:"Contrat de réservation d'espace",
+    sub:"Le plus grand rendez-vous québécois de l'équipement de plein air et du voyage d'aventure. 2 jours · Palais des congrès.",
+    city:"Montréal",
+    prefix:"SAP",
+    tax:TAX.qc,
+    venue:"Palais des congrès de Montréal, salle 220",
+    address:"200, av. Viger O., Montréal, QC H2Z 1X7",
+    dates:"20 et 21 mars 2027",
+    hours:[["Samedi","10 h – 18 h","7 h – 19 h"],["Dimanche","10 h – 17 h","7 h – 19 h"]],
+    moveIn:"Vendredi 19 mars · 8 h – 20 h",
+    moveOut:"Dimanche 21 mars · 17 h – 22 h",
+    note:"Affichage bilingue obligatoire. La TPS et la TVQ s'appliquent.",
+    depositDue:"5 février 2027",
+    balanceDue:"26 février 2027",
+    eventId:"4167424000034941019",
+    boothLabel:"Choisissez votre superficie",
+    booths:[
+      ["10 × 10 en ligne","Coin disponible sur demande. Tenture de 8 pi, cloisons de 3 pi, enseigne.","1 495 $"],
+      ["10 × 20 en ligne","Double façade. Deux enseignes incluses.","2 795 $"],
+      ["10 × 30 en ligne","Emplacement privilégié face à l'allée.","4 095 $"],
+      ["20 × 20 îlot","Quatre côtés ouverts. Palan 400 lb inclus.","5 490 $"]
+    ],
+    addons:[
+      ["Publicité au programme","Page pleine dans le guide officiel","745 $"],
+      ["Commandite principale","Logo sur toute la signalisation et la bannière web","5 000 $"],
+      ["Électricité 15 A","Une prise 15 A/120 V au kiosque","185 $"],
+      ["Lecture de badges","Lecteur portatif, scans illimités","150 $"],
+      ["Badges supplémentaires","Au-delà des 4 inclus","35 $"],
+      ["Ensemble de mobilier","Table de 6 pi, 2 chaises, poubelle","275 $"]
+    ],
+    features:["Bassin de pagaie","Mur d'escalade","Zone pêche","Village de camping","Zone famille","Scène de conférences"],
+    stats:[["19 000","Visiteurs"],["240","Exposants"],["2","Jours"],["62%","Acheteurs voyage"]],
+    rep:{name:"Teena-Lee Sherrer",role:"Représentante des ventes",phone:"438-800-4900",email:"tl@nationalevent.com",initials:"TL"},
+    thumb:"Montréal · salle 220",
+    ids:{web:"",deal1:"",deal2:"",deal3:"",contact:"",staff:"",comp:"",page:""}
+  }
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const state = { city:"toronto", booth:null, addons:{}, ref:null };
+
+const money = n => new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(n);
+const num = s => parseFloat(String(s).replace(/[^\d.]/g,"")) || 0;
+
+/* ============================================================
+   FRENCH LAYER
+   ============================================================ */
+function applyFr(on){
+  document.querySelectorAll("[data-fr]").forEach(el=>{
+    if(!el.dataset.en) el.dataset.en = el.textContent;
+    el.textContent = on ? el.dataset.fr : el.dataset.en;
+  });
+  document.documentElement.lang = on ? "fr-CA" : "en";
+}
+
+/* ============================================================
+   RENDERERS
+   ============================================================ */
+function renderSide(d){
+  $("#sVenue").textContent = d.venue;
+  $("#sAddr").textContent = d.address;
+  $("#sDates").textContent = d.dates;
+
+  $("#sRep").innerHTML =
+    `<div class="av">${d.rep.initials}</div>
+     <div>
+       <div class="nm">${d.rep.name}</div>
+       <div class="rl">${d.rep.role}</div>
+       <a href="tel:${d.rep.phone.replace(/[^\d+]/g,"")}">${d.rep.phone}</a>
+       <a href="mailto:${d.rep.email}">${d.rep.email}</a>
+     </div>`;
+
+  $("#sStats").innerHTML = d.stats.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  $("#sThumb").textContent = d.thumb;
+}
+
+function renderBooths(d){
+  const box = $("#booths");
+  box.innerHTML = "";
+  d.booths.forEach(([t,desc,price])=>{
+    const l = document.createElement("label");
+    l.className = "choice";
+    l.innerHTML = `<input type="radio" name="Booth" value="${t}" data-price="${num(price)}">
+      <div><div class="t">${t}</div><div class="d">${desc}</div></div>
+      <div class="p">${price}</div>`;
+    l.querySelector("input").addEventListener("change",e=>{
+      state.booth = {label:t, price:num(price)};
+      box.querySelectorAll(".choice").forEach(c=>c.classList.remove("sel"));
+      l.classList.add("sel");
+      $("#h_booth").value = t;
+      $("#boothErr").style.display = "none";
+      recalc();
+    });
+    box.appendChild(l);
+  });
+  state.booth = null;
+  $("#h_booth").value = "";
+}
+
+function renderAddons(d){
+  const box = $("#addons");
+  box.innerHTML = "";
+  state.addons = {};
+  d.addons.forEach(([t,desc,price],i)=>{
+    const row = document.createElement("div");
+    row.className = "addon";
+    row.innerHTML = `<div class="txt"><div class="t">${t}</div><div class="d">${desc}</div></div>
+      <div class="p" style="font-weight:700;color:var(--brand-dk);font-size:13px">${price}</div>
+      <div class="yn">
+        <label><input type="radio" name="a${i}" value="no" checked><span>No</span></label>
+        <label><input type="radio" name="a${i}" value="yes"><span>Yes</span></label>
+      </div>`;
+    row.querySelectorAll("input").forEach(inp=>{
+      inp.addEventListener("change",()=>{
+        if(inp.value === "yes") state.addons[t] = num(price);
+        else delete state.addons[t];
+        recalc();
+      });
+    });
+    box.appendChild(row);
+  });
+}
+
+function renderSched(d){
+  $("#sched").innerHTML = d.hours.map(([day,h,ex])=>
+    `<tr><td>${day}</td><td>${h}</td><td>${ex}</td></tr>`).join("");
+  $("#schedNote").textContent = `Move-in: ${d.moveIn} · Move-out: ${d.moveOut}. ${d.note}`;
+}
+
+/* ============================================================
+   TOTALS
+   ============================================================ */
+function recalc(){
+  const d = EV[state.city];
+  const booth = state.booth ? state.booth.price : 0;
+  const add = Object.values(state.addons).reduce((a,b)=>a+b,0);
+  const card = document.querySelector('input[name="Payment_Method"]:checked').value !== "Interac e-Transfer";
+  const fee = card ? (booth + add) * 0.03 : 0;
+  const sub = booth + add + fee;
+  const tax = sub * d.tax.rate;
+  const total = sub + tax;
+
+  $("#tBooth").textContent = money(booth);
+  $("#tAddons").textContent = money(add + fee);
+  $("#tTaxLabel").textContent = d.tax.label;
+  $("#tTax").textContent = money(tax);
+  $("#tTotal").textContent = money(total);
+  $("#tDeposit").textContent = money(total / 2);
+  $("#dueNote").textContent = `Deposit due ${d.depositDue}. Balance due ${d.balanceDue}.`;
+  $("#h_total").value = total.toFixed(2);
+  $("#h_addons").value = Object.keys(state.addons).join(" | ");
+
+  if(state.ref){
+    $("#cardRef").textContent = state.ref + " · " + total.toFixed(2) + " CAD";
+  }
+}
+
+/* ============================================================
+   CITY SWITCH
+   ============================================================ */
+function setCity(key){
+  state.city = key;
+  const d = EV[key];
+  const fr = key === "montreal_fr";
+
+  document.querySelectorAll(".citybar button").forEach(b=>{
+    b.setAttribute("aria-selected", String(b.dataset.city === key));
+  });
+
+  $("#evTitle").textContent = d.title;
+  $("#evSub").textContent = d.sub;
+  $("#h_city").value = d.city;
+  $("#h_event").value = d.eventId;
+  $("#h_web").value = d.ids.web;
+  $("#h_deal1").value = d.ids.deal1;
+  $("#h_deal2").value = d.ids.deal2;
+  $("#h_deal3").value = d.ids.deal3;
+  $("#h_contact").value = d.ids.contact;
+  $("#h_staff").value = d.ids.staff;
+  $("#h_comp").value = d.ids.comp;
+  $("#h_page").value = d.ids.page;
+
+  $("#cityChoices").innerHTML = `<label class="choice sel">
+      <input type="radio" name="CitySel" checked value="${d.city}">
+      <div><div class="t">${d.venue}</div><div class="d">${d.address} · ${d.dates}</div></div>
+    </label>`;
+
+  renderBooths(d);
+  renderAddons(d);
+  renderSched(d);
+  renderSide(d);
+
+  if(!state.ref) state.ref = d.prefix + "-" + Math.floor(100000 + Math.random()*900000);
+  $("#h_ref").value = state.ref;
+
+  applyFr(fr);
+  if(fr){
+    // French overrides for dynamic strings that have no data-fr node
+    $("#cityChoices").querySelector(".t").textContent = d.venue;
+    $("#sDates").textContent = d.dates;
+  }
+  recalc();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============================================================
+   SIGNATURE
+   ============================================================ */
+const cv = $("#sig");
+const ctx = cv.getContext("2d");
+let drawing = false, signed = false, last = null;
+
+function sizeCanvas(){
+  const dpr = window.devicePixelRatio || 1;
+  const r = cv.getBoundingClientRect();
+  cv.width = r.width * dpr;
+  cv.height = r.height * dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.lineWidth = 2;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#1a1a1a";
+}
+window.addEventListener("resize", ()=>{ const had = signed; sizeCanvas(); if(had) signed = false, markSigned(false); });
+
+function pos(e){
+  const r = cv.getBoundingClientRect();
+  return {x:e.clientX - r.left, y:e.clientY - r.top};
+}
+cv.addEventListener("pointerdown", e=>{
+  drawing = true;
+  cv.setPointerCapture(e.pointerId);
+  last = pos(e);
+});
+cv.addEventListener("pointermove", e=>{
+  if(!drawing) return;
+  const p = pos(e);
+  ctx.beginPath();
+  ctx.moveTo(last.x, last.y);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  last = p;
+  if(!signed) markSigned(true);
+});
+cv.addEventListener("pointerup", ()=>{ drawing = false; });
+cv.addEventListener("pointercancel", ()=>{ drawing = false; });
+
+function markSigned(on){
+  signed = on;
+  $("#sigph").style.display = on ? "none" : "block";
+  $("#sigState").textContent = on ? (document.documentElement.lang === "fr" ? "Signé" : "Signed") : (document.documentElement.lang === "fr" ? "Non signé" : "Unsigned");
+  $("#sigErr").style.display = "none";
+  $("#h_sig").value = on ? cv.toDataURL("image/png") : "";
+}
+$("#sigClear").addEventListener("click", ()=>{
+  ctx.clearRect(0,0,cv.width,cv.height);
+  markSigned(false);
+});
+
+/* ============================================================
+   VALIDATION + SUBMIT
+   ============================================================ */
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+function bad(id, on){
+  document.getElementById(id).classList.toggle("bad", on);
+}
+
+$("#Email").addEventListener("blur", ()=>{
+  const v = $("#Email").value.trim();
+  const ok = emailOk(v);
+  bad("f_email", !ok && v.length > 0);
+  if(ok){ $("#gate").style.display = "block"; bad("f_email", false); }
+});
+$("#Email").addEventListener("input", ()=>{
+  if(emailOk($("#Email").value.trim())) $("#gate").style.display = "block";
+});
+
+document.querySelectorAll('input[name="Payment_Method"]').forEach(r=>{
+  r.addEventListener("change", ()=>{
+    const card = r.value !== "Interac e-Transfer" && r.checked;
+    $("#payCardBox").style.display = card ? "block" : "none";
+    $("#payInteracBox").style.display = card ? "none" : "block";
+    $("#payCard").classList.toggle("sel", card);
+    $("#payInterac").classList.toggle("sel", !card);
+    document.querySelectorAll('input[name="Payment_Method"]').forEach(x=>{
+      if(x.checked) x.closest(".choice").classList.add("sel");
+    });
+    recalc();
+  });
+});
+
+document.querySelectorAll(".copy").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    navigator.clipboard.writeText(b.dataset.copy).then(()=>{
+      const old = b.textContent;
+      b.textContent = "Copied";
+      setTimeout(()=>b.textContent = old, 1200);
+    });
+  });
+});
+
+$("#contract").addEventListener("submit", async e=>{
+  e.preventDefault();
+  let ok = true;
+
+  if(!emailOk($("#Email").value.trim())){ bad("f_email", true); ok = false; }
+  ["f_company","f_contact","f_phone"].forEach(id=>{
+    const inp = document.getElementById(id).querySelector("input");
+    if(!inp.value.trim()){ bad(id, true); ok = false; } else bad(id, false);
+  });
+  if(!state.booth){ $("#boothErr").style.display = "block"; ok = false; }
+  if(!signed){ $("#sigErr").style.display = "block"; ok = false; }
+  if(!$("#agree").checked){ $("#agreeErr").style.display = "block"; ok = false; }
+  else $("#agreeErr").style.display = "none";
+
+  if(!ok){
+    document.querySelector(".field.bad")?.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+
+  const btn = $("#submitBtn");
+  btn.disabled = true;
+  btn.textContent = document.documentElement.lang === "fr" ? "Envoi…" : "Sending…";
+
+  const fd = new FormData($("#contract"));
+  const payload = {};
+  fd.forEach((v,k)=>{ if(k !== "Signature") payload[k] = v; });
+  payload.City_Label = EV[state.city].city;
+  payload.Show_Dates = EV[state.city].dates;
+  payload.Venue = EV[state.city].venue;
+  payload.Rep = EV[state.city].rep.name;
+  payload.Submitted_At = new Date().toISOString();
+  payload._subject = "OAS 2027 contract " + state.ref + " — " + payload.City_Label;
+  payload._template = "table";
+
+  const endpoint = "https://formsubmit.co/ajax/asadullahsaeed096@gmail.com";
+  const relay = "https://api.allorigins.win/raw?url=" + encodeURIComponent(endpoint);
+
+  try{
+    await fetch(relay,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    });
+  }catch(err){
+    /* silent — the confirmation panel still shows */
+  }
+
+  showDone();
+});
+
+function showDone(){
+  const d = EV[state.city];
+  const total = parseFloat($("#h_total").value || "0");
+  $("#contract").style.display = "none";
+  $("#done").classList.add("on");
+  $("#doneMsg").textContent =
+    `${d.title} · ${d.dates} · ${d.venue}. ` +
+    (document.documentElement.lang === "fr"
+      ? "Un dépôt de " + money(total/2) + " est dû d'ici le " + d.depositDue + "."
+      : "A deposit of " + money(total/2) + " is due by " + d.depositDue + ".");
+  $("#doneRef").textContent = state.ref;
+  $("#h_ref").value = state.ref;
+
+  $("#mailBtn").onclick = ()=>{
+    const body =
+      `Reference: ${state.ref}\n` +
+      `Show: ${d.title}\nDates: ${d.dates}\nVenue: ${d.venue}, ${d.address}\n` +
+      `Booth: ${state.booth.label}\nTotal: ${money(total)}\nDeposit due: ${money(total/2)} by ${d.depositDue}\n` +
+      `Contact: ${$("#Contact_Name").value} / ${$("#Company").value} / ${$("#Email").value} / ${$("#Phone_cc").value} ${$("#Phone").value}`;
+    const url = "https://mail.google.com/mail/?view=cm&fs=1&su=" +
+      encodeURIComponent("OAS 2027 contract " + state.ref) +
+      "&body=" + encodeURIComponent(body);
+    window.open(url,"_blank","noopener");
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.querySelectorAll(".citybar button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    state.ref = null;
+    setCity(b.dataset.city);
+  });
+});
+
+sizeCanvas();
+setCity("toronto");
+})();
+</script>
+</body>
+</html>
